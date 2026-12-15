@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh-Hans</string>
+	<key>CFBundleDisplayName</key>
+	<string>影调即传</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<!-- 下载的照片存 Documents/ZTransfer,在「文件」App 里可见 -->
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<!-- ImageCaptureCore 访问 USB 相机走相机权限;扫码读索尼访问认证二维码也用相机 -->
+	<key>NSCameraUsageDescription</key>
+	<string>拍照识别相机「访问身份验证信息」屏幕、扫描访问认证二维码以填入索尼凭据,并访问通过数据线连接的尼康/索尼相机读取照片。拍照与扫码只在本机识别,不上传、不存相册。</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>把从相机导入的照片和云创导出的照片保存到系统相册。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>在云创里选择相册照片套用内置风格;选择相机「访问身份验证信息」屏幕照片在本机识别索尼凭据;直达像素蛋糕/Lightroom 时把原图存入「影调即传」专属相册。</string>
+	<!-- 直达修图:探测并打开像素蛋糕/Lightroom 的候选 scheme
+	     (未公开,canOpenURL 探到哪个用哪个;与 ExternalEditor.candidateSchemes 一致) -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>pixcake</string>
+		<string>pix-cake</string>
+		<string>lightroom</string>
+		<string>lrmobile</string>
+		<string>adobe-lr</string>
+	</array>
+	<!-- 无线连接相机 Wi-Fi 热点(局域网 TCP 15740);
+	     FTP 边拍边传在本机监听 2121 端口接收相机推图 -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>通过相机 Wi-Fi 热点连接尼康/索尼相机下载照片,并在边拍边传时开启本机 FTP 服务器接收相机自动传输的照片。只与相机通信,不访问互联网。</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_ptp._tcp</string>
+	</array>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UIUserInterfaceStyle</key>
+	<string>Light</string>
+	<!-- 启动屏:此前 UILaunchStoryboardName 为空串且无 UILaunchScreen,
+	     系统在首帧提交前只能显示空白白屏,冷启动/杀进程重开时
+	     任何主线程延迟都被放大成长时间白屏。UILaunchScreen 由
+	     系统在进程启动前直接渲染(不跑 App 代码),首帧即品牌底色+图标。 -->
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchIcon</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<true/>
+	</dict>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>
