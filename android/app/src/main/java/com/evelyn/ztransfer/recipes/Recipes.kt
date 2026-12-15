@@ -1,0 +1,156 @@
+package com.evelyn.ztransfer.recipes
+
+/**
+ * Built-in style library: 99 presets ported 1:1 (names, groups, parameters)
+ * from the iOS app's BuiltInRecipes.swift — 尼康云创 54 / 富士 14 / 柯达 10 /
+ * 松下 9 / 经典 12.
+ *
+ * Honest note (same as iOS): these are our own parametric recreations that
+ * approximate each brand's colour direction. They are NOT Nikon/Fuji/Kodak/
+ * Panasonic official NP3/LUT files, and nothing needs downloading or managing:
+ * tap a style, drag 强度/颗粒, export. The original photo is never modified.
+ *
+ * Parameters are -100..100, 0 = neutral (exposure -50..50, sepia 0..100,
+ * hue shifts in degrees -60..60).
+ */
+data class Recipe(
+    val id: String,
+    val name: String,
+    val subtitle: String,
+    val group: String,
+    val category: String,
+    val contrast: Double = 0.0,
+    val saturation: Double = 0.0,
+    val temperature: Double = 0.0, // + warm, - cool
+    val tint: Double = 0.0,        // + magenta, - green
+    val fade: Double = 0.0,
+    val vignette: Double = 0.0,
+    val grain: Double = 0.0,
+    val exposure: Double = 0.0,
+    val monochrome: Boolean = false,
+    val splitTone: Double = 0.0,     // shadow tint: - teal, + magenta/warm
+    val highlightTone: Double = 0.0, // highlight tint: - cool blue, + gold
+    val highlights: Double = 0.0,
+    val shadows: Double = 0.0,
+    val blackPoint: Double = 0.0,
+    val vibrance: Double = 0.0,
+    val sepia: Double = 0.0,
+    val hueRed: Double = 0.0,
+    val hueSkin: Double = 0.0,
+    val hueYellow: Double = 0.0,
+    val hueGreen: Double = 0.0,
+    val hueBlue: Double = 0.0,
+    val satRed: Double = 0.0,
+    val satSkin: Double = 0.0,
+    val satYellow: Double = 0.0,
+    val satGreen: Double = 0.0,
+    val satBlue: Double = 0.0
+)
+
+object RecipeLibrary {
+    val groups: List<String> = listOf("尼康云创", "富士", "柯达", "松下", "经典")
+
+    val all: List<Recipe> = listOf(
+        Recipe(id="nikon-cinebias-r1", name="R1 CineBias", subtitle="by RED · 电影感 · 青影暖肤", group="尼康云创", category="电影", contrast=18.0, saturation=-6.0, temperature=4.0, fade=6.0, vignette=14.0, grain=10.0, splitTone=-30.0, highlightTone=25.0, highlights=-15.0, shadows=-10.0, satSkin=5.0, satBlue=15.0),
+        Recipe(id="nikon-cinebias-r2", name="R2 CineBias-T 冷色氛围", subtitle="by RED · 冷调氛围 · 压暗情绪", group="尼康云创", category="电影", contrast=14.0, saturation=-14.0, temperature=-26.0, tint=-6.0, fade=8.0, vignette=16.0, grain=12.0, exposure=-4.0, splitTone=-45.0, highlightTone=-20.0, hueBlue=-8.0, satBlue=20.0),
+        Recipe(id="nikon-cinebias-r3", name="R3 CineBias-C 青色对比", subtitle="by RED · 强青调 · 高对比", group="尼康云创", category="电影", contrast=26.0, saturation=-4.0, temperature=-10.0, tint=-14.0, fade=2.0, vignette=18.0, grain=10.0, splitTone=-60.0, highlightTone=10.0, hueGreen=18.0, satGreen=-15.0, satBlue=25.0),
+        Recipe(id="nikon-cinebias-r4", name="R4 CineBias-CC 黑色电影", subtitle="by RED · 深黑位 · 低饱和硬调", group="尼康云创", category="电影", contrast=34.0, saturation=-28.0, temperature=-6.0, fade=-10.0, vignette=26.0, grain=16.0, exposure=-8.0, splitTone=-25.0, highlights=-20.0, shadows=-25.0, blackPoint=-25.0),
+        Recipe(id="nikon-cinebias-r5", name="R5 CineBias WC 颗粒光晕", subtitle="by RED · 浓颗粒 · 暖光晕感", group="尼康云创", category="电影", contrast=10.0, saturation=-8.0, temperature=14.0, fade=16.0, vignette=20.0, grain=42.0, exposure=4.0, splitTone=20.0, highlightTone=35.0, highlights=20.0),
+        Recipe(id="nikon-cinebias-r6", name="R6 CineBias-TC 绿色边缘", subtitle="by RED · 绿调边缘 · 冷冽", group="尼康云创", category="电影", contrast=16.0, temperature=-8.0, tint=-22.0, fade=6.0, vignette=18.0, grain=12.0, splitTone=-35.0, hueGreen=-15.0, satGreen=30.0),
+        Recipe(id="nikon-cinebias-r7", name="R7 CineBias Offset", subtitle="by RED · 胶印暖调 · 红橙突出", group="尼康云创", category="电影", contrast=20.0, saturation=8.0, temperature=10.0, tint=8.0, fade=10.0, vignette=12.0, grain=14.0, splitTone=15.0, highlightTone=30.0, satRed=15.0, satSkin=10.0),
+        Recipe(id="nikon-cinebias-r8", name="R8 CineBias Achromic 黑白", subtitle="by RED · 纯黑白 · 电影灰阶", group="尼康云创", category="黑白", contrast=30.0, fade=4.0, vignette=20.0, grain=22.0, exposure=-2.0, monochrome=true, splitTone=-10.0),
+        Recipe(id="nikon-cinebias-r9", name="R9 CineBias Bleach Bypass 漂白", subtitle="by RED · 漂白工艺 · 银盐硬调", group="尼康云创", category="电影", contrast=32.0, saturation=-45.0, temperature=-4.0, fade=-6.0, vignette=18.0, grain=20.0, splitTone=-20.0, highlights=-10.0, blackPoint=-15.0),
+        Recipe(id="nikon-neg-cyan", name="Negative Film Cyan 01a", subtitle="by Nikon · 负片青调", group="尼康云创", category="负片", contrast=-6.0, saturation=-12.0, temperature=-18.0, tint=-20.0, fade=18.0, grain=16.0, exposure=4.0, splitTone=-55.0, highlightTone=-15.0, hueGreen=20.0, satBlue=20.0),
+        Recipe(id="nikon-neg-blue", name="Negative Film Blue 01a", subtitle="by Nikon · 负片蓝调", group="尼康云创", category="负片", contrast=-4.0, saturation=-10.0, temperature=-34.0, tint=6.0, fade=16.0, grain=16.0, exposure=2.0, splitTone=-40.0, highlightTone=-35.0, satBlue=30.0),
+        Recipe(id="nikon-neg-yellow", name="Negative Film Yellow 01a", subtitle="by Nikon · 负片黄调", group="尼康云创", category="负片", contrast=-6.0, saturation=-6.0, temperature=30.0, tint=-8.0, fade=20.0, grain=16.0, exposure=6.0, splitTone=25.0, highlightTone=45.0, satYellow=25.0),
+        Recipe(id="nikon-neg-yellow-cyan", name="Negative Film Yellow&Cyan 01a", subtitle="by Nikon · 黄高光青阴影", group="尼康云创", category="负片", contrast=2.0, saturation=-2.0, temperature=8.0, tint=-16.0, fade=16.0, grain=16.0, splitTone=-50.0, highlightTone=45.0, hueGreen=15.0, satYellow=20.0, satBlue=15.0),
+        Recipe(id="nikon-neg-green-cyan", name="NegativeFilm Green&Cyan 01b", subtitle="by Nikon · 绿青负片", group="尼康云创", category="负片", saturation=4.0, temperature=-14.0, tint=-28.0, fade=14.0, grain=16.0, splitTone=-55.0, hueGreen=-10.0, satGreen=35.0, satBlue=20.0),
+        Recipe(id="nikon-neg-tungsten", name="Negative Film Tungsten 01a", subtitle="by Nikon · 钨丝灯负片 · 日光偏蓝", group="尼康云创", category="负片", contrast=4.0, saturation=-8.0, temperature=-42.0, tint=10.0, fade=12.0, grain=18.0, exposure=-2.0, splitTone=-30.0, highlightTone=-45.0),
+        Recipe(id="nikon-bleach-bypass-01a", name="Bleach Bypass 01a", subtitle="by Nikon · 漂白 · 低饱和强对比", group="尼康云创", category="电影", contrast=28.0, saturation=-38.0, temperature=6.0, fade=-4.0, vignette=14.0, grain=24.0, splitTone=-15.0, blackPoint=-10.0),
+        Recipe(id="nikon-teal-orange-01a", name="Teal&Orange 01a", subtitle="by Nikon · 青橙大片感", group="尼康云创", category="电影", contrast=24.0, saturation=16.0, temperature=8.0, tint=-10.0, vignette=18.0, grain=8.0, splitTone=-55.0, highlightTone=35.0, hueGreen=20.0, satSkin=20.0, satBlue=25.0),
+        Recipe(id="nikon-bleach-blue", name="Bleach Blue", subtitle="尼康云创 · 漂白蓝 · 冷硬", group="尼康云创", category="电影", contrast=26.0, saturation=-30.0, temperature=-28.0, fade=2.0, vignette=16.0, grain=20.0, splitTone=-50.0, highlightTone=-30.0, satBlue=20.0),
+        Recipe(id="nikon-moody-greens", name="Moody Greens", subtitle="尼康云创 · 忧郁深绿", group="尼康云创", category="风光", contrast=18.0, saturation=-12.0, temperature=-10.0, tint=-24.0, fade=8.0, vignette=24.0, grain=14.0, exposure=-6.0, splitTone=-40.0, hueGreen=-12.0, satSkin=-20.0, satGreen=25.0),
+        Recipe(id="nikon-neon-glow", name="Neon Glow", subtitle="尼康云创 · 霓虹夜色", group="尼康云创", category="夜景", contrast=20.0, saturation=34.0, temperature=-12.0, tint=18.0, vignette=22.0, grain=10.0, exposure=2.0, splitTone=30.0, highlightTone=-20.0, vibrance=20.0, satRed=35.0, satBlue=40.0),
+        Recipe(id="nikon-golden-hour-glow", name="Golden Hour Glow", subtitle="尼康云创 · 黄金时刻光晕", group="尼康云创", category="风光", contrast=-8.0, saturation=14.0, temperature=36.0, tint=6.0, fade=14.0, vignette=12.0, grain=10.0, exposure=8.0, splitTone=30.0, highlightTone=55.0, highlights=25.0, satSkin=15.0, satYellow=30.0),
+        Recipe(id="nikon-painterly-light", name="Painterly Light", subtitle="尼康云创 · 油画般柔光", group="尼康云创", category="风光", contrast=-14.0, saturation=10.0, temperature=16.0, fade=22.0, grain=8.0, exposure=10.0, splitTone=20.0, highlightTone=40.0, shadows=25.0, vibrance=15.0),
+        Recipe(id="nikon-color-splash", name="Color Splash", subtitle="尼康云创 · 色彩泼溅 · 高饱和", group="尼康云创", category="日常", contrast=16.0, saturation=42.0, temperature=4.0, exposure=4.0, vibrance=30.0, satRed=30.0, satGreen=30.0, satBlue=30.0),
+        Recipe(id="nikon-moody-shadows", name="Moody Shadows", subtitle="尼康云创 · 沉郁暗影", group="尼康云创", category="电影", contrast=24.0, saturation=-18.0, temperature=-8.0, fade=-8.0, vignette=28.0, grain=16.0, exposure=-10.0, splitTone=-35.0, shadows=-30.0, blackPoint=-20.0),
+        Recipe(id="nikon-primary-pop", name="Primary Pop", subtitle="尼康云创 · 原色跳跃", group="尼康云创", category="日常", contrast=14.0, saturation=36.0, temperature=2.0, exposure=4.0, vibrance=25.0, satRed=35.0, satYellow=30.0, satBlue=35.0),
+        Recipe(id="nikon-british-bw", name="British Film B&W", subtitle="尼康云创 · 英伦胶片黑白 · 冷灰", group="尼康云创", category="黑白", contrast=22.0, fade=10.0, vignette=16.0, grain=28.0, exposure=2.0, monochrome=true, splitTone=-18.0),
+        Recipe(id="nikon-euro-bw", name="Euro Film B&W", subtitle="尼康云创 · 欧洲胶片黑白 · 中性锐利", group="尼康云创", category="黑白", contrast=30.0, fade=2.0, vignette=20.0, grain=20.0, monochrome=true, splitTone=8.0),
+        Recipe(id="nikon-usa-bw", name="USA Film B&W", subtitle="尼康云创 · 美式胶片黑白 · 粗颗粒", group="尼康云创", category="黑白", contrast=36.0, fade=-6.0, vignette=22.0, grain=34.0, exposure=-4.0, monochrome=true, splitTone=20.0, blackPoint=-18.0),
+        Recipe(id="nikon-miami-mellow", name="Miami Mellow", subtitle="尼康云创 · 迈阿密粉彩", group="尼康云创", category="日常", contrast=-12.0, saturation=12.0, temperature=18.0, tint=14.0, fade=24.0, grain=12.0, exposure=10.0, splitTone=35.0, highlightTone=30.0, hueBlue=-15.0, satSkin=10.0, satBlue=-10.0),
+        Recipe(id="nikon-vintage-film", name="Vintage Film", subtitle="尼康云创 · 复古胶片", group="尼康云创", category="胶片", contrast=-10.0, saturation=-16.0, temperature=22.0, fade=30.0, vignette=18.0, grain=30.0, exposure=4.0, splitTone=30.0, sepia=18.0),
+        Recipe(id="nikon-golden-brown", name="Golden Brown", subtitle="尼康云创 · 金棕暖调", group="尼康云创", category="胶片", contrast=6.0, saturation=8.0, temperature=34.0, tint=4.0, fade=14.0, vignette=14.0, grain=18.0, splitTone=35.0, highlightTone=50.0, sepia=22.0, satYellow=25.0),
+        Recipe(id="nikon-movie-green-orange", name="Movie Green Orange", subtitle="尼康云创 · 电影绿橙", group="尼康云创", category="电影", contrast=22.0, saturation=14.0, temperature=10.0, tint=-18.0, vignette=18.0, grain=10.0, splitTone=-30.0, highlightTone=35.0, hueGreen=-15.0, satSkin=25.0, satGreen=25.0),
+        Recipe(id="nikon-call-it-love", name="Call It Love", subtitle="尼康云创 · 粉色柔情", group="尼康云创", category="人像", contrast=-16.0, saturation=-4.0, temperature=20.0, tint=22.0, fade=26.0, grain=10.0, exposure=10.0, splitTone=45.0, highlightTone=35.0, satSkin=15.0),
+        Recipe(id="nikon-warm-portrait", name="Warm-toned Portrait", subtitle="尼康云创 · 暖调人像", group="尼康云创", category="人像", contrast=-10.0, saturation=6.0, temperature=28.0, tint=8.0, fade=10.0, grain=8.0, exposure=8.0, splitTone=25.0, highlightTone=40.0, satRed=10.0, satSkin=20.0),
+        Recipe(id="nikon-cyanora", name="Cyanora", subtitle="尼康云创 · 青色极光感", group="尼康云创", category="风光", contrast=8.0, saturation=10.0, temperature=-20.0, tint=-18.0, fade=10.0, grain=10.0, exposure=4.0, splitTone=-60.0, hueGreen=25.0, satBlue=35.0),
+        Recipe(id="nikon-nature", name="Nature", subtitle="尼康云创 · 自然鲜活", group="尼康云创", category="风光", contrast=10.0, saturation=24.0, temperature=-4.0, tint=-14.0, exposure=4.0, vibrance=20.0, satGreen=35.0, satBlue=20.0),
+        Recipe(id="nikon-vitality-film", name="Vitality Film", subtitle="尼康云创 · 元气胶片", group="尼康云创", category="日常", contrast=8.0, saturation=26.0, temperature=12.0, fade=12.0, grain=14.0, exposure=8.0, vibrance=20.0, satYellow=20.0, satGreen=20.0),
+        Recipe(id="nikon-hidamari", name="Hidamari Color", subtitle="尼康云创 · 阳光暖阳色", group="尼康云创", category="日常", contrast=-12.0, saturation=8.0, temperature=26.0, tint=10.0, fade=20.0, grain=10.0, exposure=12.0, splitTone=35.0, highlightTone=45.0),
+        Recipe(id="nikon-filmic", name="Filmic", subtitle="尼康云创 · 胶片电影感", group="尼康云创", category="电影", contrast=18.0, saturation=-10.0, temperature=2.0, fade=8.0, vignette=20.0, grain=18.0, splitTone=-35.0, highlightTone=20.0, highlights=-15.0, shadows=-10.0),
+        Recipe(id="nikon-vintage-mellow", name="Vintage Mellow", subtitle="尼康云创 · 复古柔和", group="尼康云创", category="胶片", contrast=-18.0, saturation=-14.0, temperature=18.0, fade=32.0, vignette=12.0, grain=22.0, exposure=8.0, splitTone=30.0, sepia=14.0),
+        Recipe(id="nikon-heartwarming", name="Heartwarming", subtitle="尼康云创 · 温暖治愈", group="尼康云创", category="人像", contrast=-10.0, saturation=10.0, temperature=24.0, tint=12.0, fade=16.0, grain=8.0, exposure=10.0, splitTone=40.0, highlightTone=40.0, satSkin=18.0),
+        Recipe(id="nikon-cine-mood", name="Cine Mood", subtitle="尼康云创 · 电影情绪", group="尼康云创", category="电影", contrast=22.0, saturation=-16.0, temperature=-12.0, fade=4.0, vignette=26.0, grain=16.0, exposure=-6.0, splitTone=-45.0, highlightTone=-10.0),
+        Recipe(id="nikon-clear-portrait", name="Clear Portrait", subtitle="尼康云创 · 清透人像", group="尼康云创", category="人像", contrast=-14.0, saturation=-8.0, temperature=-4.0, tint=4.0, fade=12.0, exposure=12.0, splitTone=-5.0, shadows=20.0, satSkin=10.0),
+        Recipe(id="nikon-cloudy-forest", name="Cloudy Forest", subtitle="尼康云创 · 阴天森林", group="尼康云创", category="风光", contrast=6.0, saturation=-14.0, temperature=-16.0, tint=-20.0, fade=18.0, vignette=18.0, grain=12.0, splitTone=-40.0, satSkin=-25.0, satGreen=15.0),
+        Recipe(id="nikon-japanesque", name="Japanesque Film", subtitle="尼康云创 · 和风胶片 · 低饱和", group="尼康云创", category="胶片", contrast=-8.0, saturation=-18.0, temperature=-6.0, tint=-10.0, fade=22.0, grain=16.0, exposure=8.0, splitTone=-25.0, hueGreen=15.0, satGreen=-10.0),
+        Recipe(id="nikon-blue-mood", name="Blue Mood", subtitle="尼康云创 · 蓝色情绪", group="尼康云创", category="夜景", contrast=12.0, saturation=-6.0, temperature=-36.0, tint=4.0, fade=10.0, vignette=20.0, grain=12.0, exposure=-4.0, splitTone=-50.0, highlightTone=-40.0, satBlue=35.0),
+        Recipe(id="nikon-pale-tale", name="Pale Tale", subtitle="尼康云创 · 淡彩童话", group="尼康云创", category="人像", contrast=-22.0, saturation=-26.0, temperature=6.0, tint=14.0, fade=34.0, grain=8.0, exposure=14.0, splitTone=35.0, shadows=30.0),
+        Recipe(id="nikon-red-mood", name="Red Mood", subtitle="尼康云创 · 红色情绪", group="尼康云创", category="夜景", contrast=16.0, saturation=18.0, temperature=20.0, tint=16.0, fade=6.0, vignette=20.0, grain=12.0, exposure=-2.0, splitTone=40.0, hueRed=-5.0, satRed=45.0),
+        Recipe(id="nikon-boho", name="Boho Look", subtitle="尼康云创 · 波西米亚暖褐", group="尼康云创", category="胶片", contrast=-12.0, saturation=-6.0, temperature=28.0, tint=6.0, fade=28.0, vignette=12.0, grain=20.0, exposure=8.0, splitTone=35.0, sepia=20.0, satYellow=20.0),
+        Recipe(id="nikon-honey", name="Honey", subtitle="尼康云创 · 蜂蜜金黄", group="尼康云创", category="日常", contrast=-6.0, saturation=16.0, temperature=38.0, tint=8.0, fade=12.0, grain=10.0, exposure=8.0, splitTone=30.0, highlightTone=60.0, satSkin=20.0, satYellow=35.0),
+        Recipe(id="nikon-air-green", name="Air Green", subtitle="尼康云创 · 空气感绿", group="尼康云创", category="风光", contrast=-14.0, saturation=6.0, temperature=-10.0, tint=-18.0, fade=20.0, grain=6.0, exposure=12.0, splitTone=-35.0, shadows=20.0, hueGreen=-8.0, satGreen=25.0),
+        Recipe(id="nikon-calm-breeze", name="Calm Breeze", subtitle="尼康云创 · 静谧微风 · 冷淡", group="尼康云创", category="风光", contrast=-12.0, saturation=-10.0, temperature=-18.0, tint=-6.0, fade=18.0, grain=6.0, exposure=10.0, splitTone=-40.0, highlightTone=-15.0, satBlue=20.0),
+        Recipe(id="nikon-dg-film", name="DG Film Look", subtitle="尼康云创 · 数码胶片感", group="尼康云创", category="胶片", contrast=14.0, saturation=-4.0, temperature=10.0, fade=16.0, vignette=14.0, grain=26.0, splitTone=20.0, highlightTone=30.0, satSkin=10.0),
+        Recipe(id="nikon-golden-dusk", name="Golden Dusk", subtitle="尼康云创 · 金色黄昏", group="尼康云创", category="风光", contrast=4.0, saturation=18.0, temperature=40.0, tint=10.0, fade=10.0, vignette=16.0, grain=12.0, exposure=4.0, splitTone=25.0, highlightTone=65.0, satSkin=15.0, satYellow=30.0),
+        Recipe(id="fuji-provia", name="Provia 标准", subtitle="富士 · 标准色彩 · 均衡", group="富士", category="日常", contrast=8.0, saturation=10.0, exposure=2.0, vibrance=10.0, satGreen=15.0, satBlue=15.0),
+        Recipe(id="fuji-velvia", name="Velvia 鲜艳", subtitle="富士 · 风光反转片 · 浓艳", group="富士", category="风光", contrast=16.0, saturation=38.0, temperature=-2.0, vibrance=25.0, satRed=25.0, satGreen=40.0, satBlue=35.0),
+        Recipe(id="fuji-astia", name="Astia 柔和", subtitle="富士 · 柔和人像反转", group="富士", category="人像", contrast=-12.0, saturation=2.0, temperature=8.0, tint=6.0, fade=10.0, exposure=8.0, satSkin=20.0),
+        Recipe(id="fuji-classic-chrome", name="Classic Chrome 经典正片", subtitle="富士 · 纪实低饱和 · 青影", group="富士", category="纪实", contrast=10.0, saturation=-32.0, temperature=-6.0, fade=14.0, grain=10.0, exposure=2.0, splitTone=-35.0, highlightTone=-10.0, satRed=-20.0, satGreen=-15.0),
+        Recipe(id="fuji-classic-neg", name="Classic Neg. 经典负片", subtitle="富士 · 硬光负片 · 青影暖光", group="富士", category="纪实", contrast=18.0, saturation=-14.0, temperature=6.0, fade=16.0, grain=14.0, splitTone=-25.0, highlightTone=30.0, hueGreen=15.0, satSkin=-5.0),
+        Recipe(id="fuji-nostalgic-neg", name="Nostalgic Neg. 怀旧负片", subtitle="富士 · 琥珀怀旧负片", group="富士", category="胶片", contrast=-8.0, saturation=-6.0, temperature=24.0, fade=24.0, grain=16.0, exposure=8.0, splitTone=30.0, highlightTone=45.0, sepia=12.0, satYellow=20.0),
+        Recipe(id="fuji-eterna", name="Eterna 电影", subtitle="富士 · 电影负片 · 平柔", group="富士", category="电影", contrast=-16.0, saturation=-24.0, fade=14.0, grain=8.0, highlights=-20.0, shadows=20.0, satSkin=5.0),
+        Recipe(id="fuji-eterna-bleach", name="Eterna Bleach Bypass 漂白", subtitle="富士 · 漂白电影调", group="富士", category="电影", contrast=26.0, saturation=-42.0, temperature=-4.0, grain=16.0, splitTone=-20.0, blackPoint=-12.0),
+        Recipe(id="fuji-pro-neg-hi", name="Pro Neg Hi", subtitle="富士 · 人像负片 · 对比稍高", group="富士", category="人像", contrast=12.0, saturation=-4.0, temperature=4.0, fade=6.0, exposure=4.0, satSkin=15.0),
+        Recipe(id="fuji-pro-neg-std", name="Pro Neg Std", subtitle="富士 · 人像负片 · 柔和", group="富士", category="人像", contrast=-10.0, saturation=-8.0, temperature=4.0, fade=10.0, exposure=8.0, shadows=15.0, satSkin=18.0),
+        Recipe(id="fuji-reala-ace", name="Reala Ace", subtitle="富士 · 真实色彩 · 通透", group="富士", category="日常", contrast=6.0, saturation=14.0, temperature=2.0, exposure=4.0, vibrance=15.0, satGreen=20.0, satBlue=15.0),
+        Recipe(id="fuji-acros", name="Acros", subtitle="富士 · 细腻黑白 · 丰富灰阶", group="富士", category="黑白", contrast=26.0, fade=4.0, vignette=14.0, grain=18.0, monochrome=true, splitTone=-5.0),
+        Recipe(id="fuji-monochrome", name="Monochrome", subtitle="富士 · 标准黑白", group="富士", category="黑白", contrast=14.0, fade=8.0, grain=10.0, exposure=4.0, monochrome=true),
+        Recipe(id="fuji-sepia", name="Sepia", subtitle="富士 · 棕褐色调", group="富士", category="黑白", contrast=10.0, fade=16.0, grain=14.0, exposure=6.0, monochrome=true, splitTone=25.0, sepia=85.0),
+        Recipe(id="kodak-2383", name="2383 Print", subtitle="柯达 · 电影拷贝片 · 青橙强对比", group="柯达", category="电影", contrast=30.0, saturation=14.0, temperature=6.0, tint=-8.0, fade=-6.0, vignette=16.0, grain=10.0, splitTone=-55.0, highlightTone=40.0, blackPoint=-12.0, satSkin=25.0, satBlue=30.0),
+        Recipe(id="kodak-5219", name="5219", subtitle="柯达 · Vision3 500T · 柔暖低对比", group="柯达", category="电影", contrast=-10.0, saturation=-8.0, temperature=10.0, fade=14.0, grain=20.0, exposure=4.0, splitTone=-15.0, highlightTone=25.0, highlights=-15.0, shadows=15.0, satSkin=15.0),
+        Recipe(id="kodak-5207", name="5207", subtitle="柯达 · Vision3 250D · 日光暖调", group="柯达", category="电影", contrast=-6.0, saturation=-2.0, temperature=14.0, fade=12.0, grain=14.0, exposure=6.0, splitTone=-10.0, highlightTone=35.0, satSkin=15.0),
+        Recipe(id="kodak-portra-400", name="Portra 400", subtitle="柯达 · 粉彩肤色 · 人像负片", group="柯达", category="人像", contrast=-12.0, saturation=-6.0, temperature=16.0, tint=6.0, fade=16.0, grain=12.0, exposure=10.0, splitTone=20.0, highlightTone=35.0, satSkin=22.0, satGreen=-10.0),
+        Recipe(id="kodak-portra-160", name="Portra 160", subtitle="柯达 · 细腻粉彩 · 更柔", group="柯达", category="人像", contrast=-14.0, saturation=-10.0, temperature=12.0, fade=18.0, grain=8.0, exposure=10.0, shadows=20.0, satSkin=20.0),
+        Recipe(id="kodak-portra-800", name="Portra 800", subtitle="柯达 · 高感人像 · 暖颗粒", group="柯达", category="人像", contrast=-8.0, temperature=18.0, fade=14.0, grain=26.0, exposure=8.0, splitTone=25.0, highlightTone=40.0, satSkin=20.0),
+        Recipe(id="kodak-gold-200", name="Gold 200", subtitle="柯达 · 金黄日常负片", group="柯达", category="日常", contrast=2.0, saturation=18.0, temperature=30.0, tint=4.0, fade=14.0, grain=18.0, exposure=8.0, splitTone=30.0, highlightTone=50.0, satSkin=15.0, satYellow=35.0),
+        Recipe(id="kodak-ektar-100", name="Ektar 100", subtitle="柯达 · 高饱和风光负片", group="柯达", category="风光", contrast=14.0, saturation=34.0, temperature=-2.0, grain=4.0, vibrance=20.0, satRed=35.0, satGreen=25.0, satBlue=30.0),
+        Recipe(id="kodak-ultramax-400", name="Ultramax 400", subtitle="柯达 · 日常万能卷 · 暖艳", group="柯达", category="日常", contrast=8.0, saturation=22.0, temperature=16.0, fade=10.0, grain=22.0, exposure=6.0, splitTone=20.0, satRed=20.0, satYellow=25.0),
+        Recipe(id="kodak-trix-400", name="Tri-X 400", subtitle="柯达 · 经典黑白 · 粗颗粒强对比", group="柯达", category="黑白", contrast=38.0, fade=-4.0, vignette=18.0, grain=40.0, exposure=-2.0, monochrome=true, blackPoint=-20.0),
+        Recipe(id="pana-like709", name="Like709", subtitle="松下 · 广播级干净还原", group="松下", category="日常", contrast=10.0, saturation=8.0, exposure=2.0, satSkin=10.0),
+        Recipe(id="pana-vlog", name="V-Log 还原", subtitle="松下 · Log 还原 · 通透电影感", group="松下", category="电影", contrast=16.0, saturation=18.0, temperature=2.0, exposure=4.0, vibrance=12.0, satSkin=12.0),
+        Recipe(id="pana-cinelike-d2", name="Cinelike D2", subtitle="松下 · 宽动态平调", group="松下", category="电影", contrast=-14.0, saturation=-12.0, temperature=2.0, fade=12.0, grain=6.0, highlights=-25.0, shadows=25.0),
+        Recipe(id="pana-cinelike-v2", name="Cinelike V2", subtitle="松下 · 电影对比调", group="松下", category="电影", contrast=20.0, saturation=12.0, temperature=4.0, vignette=10.0, grain=6.0, splitTone=-10.0, highlightTone=15.0),
+        Recipe(id="pana-natural", name="自然", subtitle="松下 · 自然色彩", group="松下", category="日常", contrast=4.0, saturation=6.0, temperature=2.0, exposure=4.0, satSkin=10.0),
+        Recipe(id="pana-vivid", name="鲜艳", subtitle="松下 · 鲜艳模式", group="松下", category="日常", contrast=10.0, saturation=32.0, vibrance=20.0, satRed=20.0, satGreen=25.0, satBlue=25.0),
+        Recipe(id="pana-portrait", name="人像", subtitle="松下 · 人像肤色优化", group="松下", category="人像", contrast=-12.0, saturation=2.0, temperature=10.0, tint=6.0, fade=8.0, grain=0.0, exposure=8.0, satSkin=25.0),
+        Recipe(id="pana-mono", name="单色", subtitle="松下 · Leica Monochrome 风黑白", group="松下", category="黑白", contrast=34.0, fade=-2.0, vignette=20.0, grain=16.0, exposure=-2.0, monochrome=true, splitTone=-8.0, blackPoint=-15.0),
+        Recipe(id="pana-709", name="709", subtitle="松下 · Rec.709 标准", group="松下", category="日常", contrast=12.0, saturation=10.0, temperature=-2.0, satBlue=10.0),
+        Recipe(id="classic-film", name="经典胶片", subtitle="暖调 · 柔和对比 · 轻微褪色", group="经典", category="胶片", contrast=-12.0, saturation=-8.0, temperature=18.0, fade=22.0, vignette=15.0, grain=18.0, exposure=2.0, splitTone=14.0),
+        Recipe(id="retro-warm-yellow", name="复古暖黄", subtitle="金黄高光 · 褪色绿影 · 浓郁颗粒", group="经典", category="胶片", contrast=-6.0, saturation=10.0, temperature=34.0, tint=-10.0, fade=28.0, vignette=20.0, grain=32.0, exposure=4.0, splitTone=30.0),
+        Recipe(id="japanese-clear", name="日系清透", subtitle="明亮 · 低饱和 · 偏青", group="经典", category="人像", contrast=-18.0, saturation=-22.0, temperature=-10.0, tint=-8.0, fade=12.0, exposure=10.0, splitTone=-18.0),
+        Recipe(id="warm-portrait", name="暖阳人像", subtitle="肤色友好 · 柔光感", group="经典", category="人像", contrast=-8.0, saturation=6.0, temperature=24.0, tint=6.0, fade=8.0, vignette=10.0, exposure=6.0, splitTone=18.0),
+        Recipe(id="soft-pastel", name="柔光粉彩", subtitle="奶油粉调 · 低对比 · 梦幻柔光", group="经典", category="人像", contrast=-24.0, saturation=-14.0, temperature=10.0, tint=20.0, fade=26.0, vignette=6.0, grain=8.0, exposure=12.0, splitTone=42.0),
+        Recipe(id="forest-green", name="森系绿调", subtitle="深绿层次 · 清冷空气感", group="经典", category="风光", contrast=10.0, saturation=16.0, temperature=-14.0, tint=-26.0, fade=4.0, vignette=16.0, exposure=-2.0, splitTone=-34.0),
+        Recipe(id="island-holiday", name="海岛假日", subtitle="碧海蓝天 · 明亮通透 · 高饱和", group="经典", category="风光", contrast=8.0, saturation=30.0, temperature=8.0, tint=-14.0, vignette=8.0, exposure=8.0, splitTone=-24.0),
+        Recipe(id="teal-orange", name="青橙电影", subtitle="高对比 · 青影橙肤", group="经典", category="电影", contrast=22.0, saturation=14.0, temperature=6.0, tint=-12.0, vignette=20.0, exposure=-2.0, splitTone=-48.0),
+        Recipe(id="urban-gray", name="城市灰调", subtitle="低饱和灰 · 冷峻建筑感", group="经典", category="电影", contrast=16.0, saturation=-42.0, temperature=-18.0, tint=4.0, fade=10.0, vignette=22.0, grain=14.0, exposure=-4.0, splitTone=-20.0),
+        Recipe(id="mono-doc", name="黑白纪实", subtitle="强对比 · 颗粒感", group="经典", category="黑白", contrast=28.0, fade=6.0, vignette=18.0, grain=30.0, monochrome=true),
+        Recipe(id="night-neon", name="夜景霓虹", subtitle="冷调 · 高饱和 · 深邃黑位", group="经典", category="夜景", contrast=18.0, saturation=26.0, temperature=-16.0, tint=10.0, vignette=24.0, exposure=-4.0, splitTone=26.0),
+        Recipe(id="deep-blue", name="深邃蓝调", subtitle="午夜蓝 · 静谧冷调 · 压暗高光", group="经典", category="夜景", contrast=14.0, saturation=12.0, temperature=-38.0, tint=-6.0, fade=6.0, vignette=28.0, grain=12.0, exposure=-10.0, splitTone=-56.0),
+    )
+
+    fun inGroup(group: String): List<Recipe> = all.filter { it.group == group }
+}

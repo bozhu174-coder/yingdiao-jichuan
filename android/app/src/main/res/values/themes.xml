@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZTransfer" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/zt_background</item>
+        <item name="android:colorAccent">@color/zt_accent</item>
+        <item name="android:statusBarColor">@color/zt_background</item>
+        <item name="android:navigationBarColor">@color/zt_card</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

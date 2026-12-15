@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Originals downloaded to cache for 像素蛋糕 / Lightroom / share -->
+    <cache-path name="shared" path="shared/" />
+    <cache-path name="cache" path="." />
+    <files-path name="files" path="." />
+</paths>

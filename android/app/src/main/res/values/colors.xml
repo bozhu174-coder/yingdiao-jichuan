@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Blue-white theme, matched to the iOS app Theme.swift -->
+    <color name="zt_background">#F0F6FD</color>
+    <color name="zt_card">#FFFFFF</color>
+    <color name="zt_accent">#0B5FFF</color>
+    <color name="zt_accent_soft">#DFECFF</color>
+    <color name="zt_ink">#0E172A</color>
+    <color name="zt_text_secondary">#53657F</color>
+    <color name="zt_text_tertiary">#5D718F</color>
+    <color name="zt_success">#06715E</color>
+    <color name="zt_danger">#C72E2E</color>
+</resources>
